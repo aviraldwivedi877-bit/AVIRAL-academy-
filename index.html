@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviral Online Tuition</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin:0; background:#f4f6f9;}
+        header {background:#2563eb; color:white; padding:20px; text-align:center;}
+        section {padding:40px 20px; text-align:center;}
+        .btn {display:inline-block; padding:12px 25px; margin:10px; border:none; border-radius:8px; cursor:pointer; text-decoration:none;}
+        .primary {background:#2563eb; color:white;}
+        .success {background:#16a34a; color:white;}
+        .card {background:white; padding:20px; margin:20px auto; max-width:400px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);} 
+        footer {background:#2563eb; color:white; padding:15px; text-align:center;}
+        input {padding:10px; width:90%; margin:8px 0; border-radius:6px; border:1px solid #ccc;}
+    </style>
+</head>
+<body><header>
+    <h1>Aviral Online Tuition</h1>
+    <p>Maths | Physics | Science</p>
+</header><section>
+    <h2>Join Live Class</h2>
+    <a id="liveClassBtn" href="https://meet.google.com/your-class-link" target="_blank" class="btn primary">Join Now</a>
+</section><section>
+    <h2>Pay Fees Online</h2>
+    <div class="card">
+        <p><strong>UPI ID:</strong> 8081508146@fam</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=8081508146@fam&pn=Aviral%20Online%20Tuition&cu=INR" alt="QR Code">
+        <p>Scan QR or click button below to pay</p>
+        <a href="upi://pay?pa=8081508146@fam&pn=Aviral%20Online%20Tuition&cu=INR" class="btn success">
+            Pay Now via UPI
+        </a>
+        <p>After payment send screenshot on WhatsApp</p>
+    </div>
+</section><section>
+    <h2>Admin Panel (Change Live Link)</h2>
+    <div class="card">
+        <input type="password" id="adminPass" placeholder="Enter Admin Password">
+        <input type="text" id="newLink" placeholder="Enter New Live Class Link">
+        <button class="btn primary" onclick="updateLink()">Update Link</button>
+    </div>
+</section><section>
+    <a href="https://wa.me/918081508146" class="btn success">Contact on WhatsApp</a>
+</section><footer>
+    © 2026 Aviral Online Tuition | WhatsApp: 8081508146
+</footer><script>
+function updateLink() {
+    var password = document.getElementById('adminPass').value;
+    var link = document.getElementById('newLink').value;
+
+    if(password === "admin123") {
+        if(link) {
+            document.getElementById('liveClassBtn').href = link;
+            alert("Live class link updated successfully!");
+        } else {
+            alert("Please enter a valid link");
+        }
+    } else {
+        alert("Wrong Admin Password");
+    }
+}
+</script></body>
+</html>
